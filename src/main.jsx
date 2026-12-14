@@ -67,7 +67,7 @@ function Auth({ departments, signup }) {
       <form onSubmit={submit}>
         {signup && <>
           <label>Full name<input name="full_name" autoComplete="name" maxLength="100" required /></label>
-          <label>Department<select name="department_id" defaultValue="" required>
+          <label>Department<select aria-label="Department" name="department_id" defaultValue="" required>
             <option value="" disabled>Select a department</option>
             <DepartmentOptions departments={departments} />
           </select></label>
@@ -126,11 +126,11 @@ function RecordForm({ record, profile, departments, onSave, onCancel }) {
       <label>Title<input name="title" defaultValue={record?.title} maxLength="160" required /></label>
       <label>Problem it solves<textarea name="problem" rows="3" defaultValue={record?.problem} maxLength="4000" required /></label>
       <div className="fields">
-        <label>AI tool<select name="ai_tool" defaultValue={record?.ai_tool || ''} required>
+        <label>AI tool<select aria-label="AI tool" name="ai_tool" defaultValue={record?.ai_tool || ''} required>
           <option value="" disabled>Select a tool</option>
           {tools.map(tool => <option key={tool}>{tool}</option>)}
         </select></label>
-        <label>Department<select name="department_id" defaultValue={record?.department_id || profile.department_id} required>
+        <label>Department<select aria-label="Department" name="department_id" defaultValue={record?.department_id || profile.department_id} required>
           <DepartmentOptions departments={departments} />
         </select></label>
         <label>Hours saved per week<input type="number" name="hours_saved_per_week" min="0" step="any"
@@ -170,7 +170,7 @@ function ReviewForm({ record, onSave, onCancel }) {
     }
   }
   return <form className="review-form" onSubmit={submit}>
-    <label>Status<select name="status" defaultValue={record.status}>
+    <label>Status<select aria-label="Status" name="status" defaultValue={record.status}>
       {statuses.map(status => <option key={status}>{status}</option>)}
     </select></label>
     <label>Manager comment<textarea name="comment" rows="2" maxLength="500"
@@ -265,11 +265,11 @@ function ManagerReview({ records, departments, onChange }) {
   return <>
     <header className="page-title"><h1>Review use cases</h1></header>
     <div className="filters">
-      <label>Filter by status<select value={status} onChange={event => setStatus(event.target.value)}>
+      <label>Filter by status<select aria-label="Filter by status" value={status} onChange={event => setStatus(event.target.value)}>
         <option value="">All statuses</option>
         {statuses.map(value => <option key={value}>{value}</option>)}
       </select></label>
-      <label>Filter by department<select value={department} onChange={event => setDepartment(event.target.value)}>
+      <label>Filter by department<select aria-label="Filter by department" value={department} onChange={event => setDepartment(event.target.value)}>
         <option value="">All departments</option>
         <DepartmentOptions departments={departments} />
       </select></label>
