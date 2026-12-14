@@ -46,6 +46,16 @@ def known_tables(token):
 
 
 def prepare_supabase(token):
+    try:
+        project = api(SUPABASE, f"/projects/{PROJECT}", token)
+        print("Supabase project metadata is accessible:", project.get("ref") == PROJECT or project.get("id") == PROJECT)
+    except RuntimeError as error:
+        print(error)
+    try:
+        config = api(SUPABASE, f"/projects/{PROJECT}/config/auth", token)
+        print("Supabase Auth configuration is accessible:", isinstance(config, dict))
+    except RuntimeError as error:
+        print(error)
     tables = known_tables(token)
     if not tables:
         migration = TRACKER / "migrations/20261214000100_tracker.sql"
